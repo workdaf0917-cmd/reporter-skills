@@ -1,0 +1,25 @@
+graph LR
+    subgraph WaterLine["💧 主水線 (Water Line)"]
+        A[原水取水口] --> B[前加氯/前臭氧]
+        B --> C[快混池<br/>Rapid Mixing]
+        C --> D[膠凝池<br/>Flocculation]
+        D --> E[沉澱池<br/>Sedimentation]
+        E --> F[快濾池<br/>Rapid Filtration]
+        F --> G[後加氯消毒<br/>Disinfection]
+        G --> H[清水池<br/>Clear Well]
+        H --> I[配水系統]
+    end
+
+    subgraph SludgeLine["🟤 廢水/污泥線 (Sludge Line)"]
+        J[廢水調節池<br/>Equalization Basin] --> K{回收判斷}
+        K -->|合格| A
+        K -->|不合格| L[污泥濃縮池<br/>Thickener]
+        L --> M[污泥脫水機房<br/>Dewatering]
+        M --> N[污泥餅外運]
+    end
+
+    E -->|排泥| L
+    F -->|反沖洗水| J
+
+    style WaterLine fill:#e6f3ff,stroke:#0066cc
+    style SludgeLine fill:#fff3e6,stroke:#cc6600
